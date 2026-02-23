@@ -10,12 +10,13 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    emptyOutDir: true // ✅ Limpa a pasta dist antes de buildar
+    emptyOutDir: true
   },
   server: {
-    port: 3000,
+    port: 3001, // MUDOU: agora é 3001
     open: true,
-    host: true
+    host: true,
+    strictPort: true // Garante que use exatamente esta porta
   },
   resolve: {
     alias: {
@@ -23,6 +24,5 @@ export default defineConfig({
       '@assets': path.resolve(__dirname, './public/assets')
     }
   },
-  // ✅ Configuração importante para a Vercel
-  base: './' // Usa caminhos relativos
+  base: './'
 });
